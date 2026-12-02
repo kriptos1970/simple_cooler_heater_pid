@@ -1,9 +1,17 @@
-![Logo](https://github.com/kriptos1970/simple_cooler_heater_pid/raw/main/assets/logo.png)
+![Logo](assets/logo.png)
 # Simple Cooler Heater PID Controller
 
 > This **fork** of the original [simple_pid_controller](https://github.com/bvweerd/simple_pid_controller) enhances its functionality by adding support for a **Cooling Mode** and the ability to select a custom **output entity**.  
 >  
 > The Simple PID Controller is a Home Assistant integration that provides real-time PID control with a user-friendly interface for tuning and diagnostics.
+
+> **Vibe coding (fork changes).** The cooling-mode features, the custom output
+> entity, the documentation and the repository automation added in this fork
+> were developed through an AI-assisted, conversational workflow (vibe coding).
+> The upstream integration predates this work. See
+> [Provenance and credits](#provenance-and-credits).
+
+[Italiano](README.it.md)
 
 ---
 
@@ -40,8 +48,9 @@ This enhancement is especially useful for scenarios such as:
   - [Manual Tuning](#1-manual-trial--error)
   - [Ziegler–Nichols Method](#2-zieglernichols-method)
 - [More details and extended documentation](#extended-documentation)
-- [Example PID Graph](#example-pid-graph)
+- [Provenance and credits](#provenance-and-credits)
 - [Support & Development](#support--development)
+- [License](#license)
 - [Service Actions](#service-actions)
 
 
@@ -141,6 +150,7 @@ A PID controller continuously corrects the difference between a **setpoint** and
 - **I (Integral)**: compensates for past error
 - **D (Derivative)**: predicts future error trends
 
+<a id="1-manual-trial--error"></a>
 <details>
 <summary><strong>1. Manual (Trial & Error)</strong></summary>
 
@@ -153,6 +163,7 @@ A PID controller continuously corrects the difference between a **setpoint** and
 
 </details>
 
+<a id="2-zieglernichols-method"></a>
 <details>
 <summary><strong>2. Ziegler–Nichols Method</strong></summary>
 
@@ -196,10 +207,46 @@ Read the user guide here: [https://simple-pid.readthedocs.io/en/latest/user_guid
 
 ---
 
+## 🧬 Provenance and credits
+
+This repository is a fork. The following projects provided the codebase,
+libraries and documentation used to build it:
+
+| Project | What was used |
+|---|---|
+| [bvweerd/simple_pid_controller](https://github.com/bvweerd/simple_pid_controller) | Original integration this repository forks: codebase, entity model and documentation, distributed under Apache-2.0. |
+| [simple-pid](https://pypi.org/project/simple-pid/) | PID algorithm used by the integration (`simple-pid==2.0.1`). |
+| [Home Assistant developer documentation](https://developers.home-assistant.io/) | Config flow, coordinator, entity platforms, diagnostics and testing patterns. |
+| [HACS](https://hacs.xyz/) and [hassfest](https://developers.home-assistant.io/docs/development_validation/) | Integration packaging, HACS validation and release workflow. |
+| [pytest-homeassistant-custom-component](https://github.com/MatthewFlamm/pytest-homeassistant-custom-component) | Home Assistant test fixtures used by the test suite. |
+
+The fork-specific changes are the cooling mode, the custom output entity, the
+UI strings, the documentation and the repository automation. The upstream
+copyright and license notices are retained.
+
+**Vibe coding:** the fork-specific work was developed through AI-assisted,
+conversational iteration. The maintainer defined the requirements, provided
+the Home Assistant and hardware context, and reviewed the result; the AI
+assistant produced the code changes, tests and documentation. The upstream
+project predates this work and is not claimed as vibe-coded.
+
+---
+
 ## 🛠️ Support & Development
 
 - **GitHub Repository**: [https://github.com/kriptos1970/simple_cooler_heater_pid](https://github.com/kriptos1970/simple_cooler_heater_pid)
 - **Issues & Bugs**: [Report here](https://github.com/kriptos1970/simple_cooler_heater_pid/issues)
+
+---
+
+## 🔐 License
+
+This repository is distributed under the **Apache License 2.0** (see
+[LICENSE](LICENSE)). It is a fork of
+[bvweerd/simple_pid_controller](https://github.com/bvweerd/simple_pid_controller),
+which is also Apache-2.0; the upstream copyright and license notices are
+retained. The MIT license used by other projects in this account does not
+apply to this repository.
 
 ---
 
