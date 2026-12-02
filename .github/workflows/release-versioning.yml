@@ -1,61 +1,101 @@
 name: Release Versioning
 
 on:
-  # Trigger bij push van een tag vX.Y.Z
   push:
     tags:
       - 'v*.*.*'
-  # Trigger zodra je in de GitHub UI een Release publiceert
-  release:
-    types: [published]
+  workflow_dispatch:
 
 permissions:
   contents: write
-  
+
+concurrency:
+  group: release-versioning
+  cancel-in-progress: false
+
 jobs:
-  bump-release:
-    # Zorg dat we alleen in deze job de tag-push afhandelen
-    if: startsWith(github.ref, 'refs/tags/v')
+  bump-version:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
+      - name: Checkout main
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
           ref: main
+          fetch-depth: 0
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.x'
-
-      - name: Install bump2version
-        run: pip install bump2version
-
-      - name: Bump version in manifest.json
-        # Gebruik --no-tag zodat we alleen het bestand bumpen voor de release
-        run: bump2version patch --allow-dirty --no-tag
-
-      - name: Commit & Push bumped files
+      - name: Bump version
+        env:
+          RELEASED_TAG: ${{ github.ref_name }}
         run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          manifest_path = Path(
+              "custom_components/simple_cooler_heater_pid/manifest.json"
+          )
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          current = manifest["version"].lstrip("v")
+          match = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)", current)
+          if not match:
+              raise SystemExit(f"Unsupported version in manifest: {current!r}")
+
+          released = os.environ.get("RELEASED_TAG", "")
+          if released.startswith("v") and released.lstrip("v") != current:
+              print(
+                  f"Manifest {current} already differs from released tag {released}; "
+                  "no version bump needed."
+              )
+              raise SystemExit(0)
+
+          major, minor, patch = (int(part) for part in match.groups())
+          new = f"{major}.{minor}.{patch + 1}"
+
+          manifest["version"] = new
+          manifest_path.write_text(
+              json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
+              encoding="utf-8",
+          )
+
+          setup_path = Path("setup.cfg")
+          setup_text = setup_path.read_text(encoding="utf-8")
+          setup_text = re.sub(
+              r"(?m)^current_version\s*=\s*\S+",
+              f"current_version = {new}",
+              setup_text,
+              count=1,
+          )
+          setup_path.write_text(setup_text, encoding="utf-8")
+
+          bump_path = Path(".bumpversion.toml")
+          bump_text = bump_path.read_text(encoding="utf-8")
+          bump_text = re.sub(
+              r'(?m)^current_version = ".*"$',
+              f'current_version = "{new}"',
+              bump_text,
+              count=1,
+          )
+          bump_path.write_text(bump_text, encoding="utf-8")
+
+          print(f"Bumped {current} -> {new}")
+          PY
+
+      - name: Commit and push
+        run: |
+          if git diff --quiet; then
+            echo "No version changes to commit."
+            exit 0
+          fi
+
+          message="chore: bump to next patch version"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            message="chore: bump to next version after release ${GITHUB_REF_NAME}"
+          fi
+
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add custom_components/simple_cooler_heater_pid/manifest.json setup.cfg
-          git commit -m "chore: bump to next version after release ${{ github.ref_name }}"
+          git add custom_components/simple_cooler_heater_pid/manifest.json setup.cfg .bumpversion.toml
+          git commit -m "$message"
           git push origin HEAD:main
-
-  publish-release:
-    # Deze job draait na het aanmaken van de GitHub Release (event ‘published’)
-    if: github.event_name == 'release'
-    needs: bump-release
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Create GitHub Release from tag
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ github.event.release.tag_name }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
