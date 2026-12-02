@@ -30,7 +30,7 @@ jobs:
 
           path = Path("custom_components/simple_cooler_heater_pid/manifest.json")
           manifest = json.loads(path.read_text(encoding="utf-8"))
-          manifest["version"] = os.environ["VERSION"]
+          manifest["version"] = os.environ["VERSION"].removeprefix("v")
           path.write_text(
               json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
               encoding="utf-8",
