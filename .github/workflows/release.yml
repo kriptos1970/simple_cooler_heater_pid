@@ -6,7 +6,7 @@ on:
 
 permissions:
   contents: write
-  
+
 jobs:
   build-and-upload:
     runs-on: ubuntu-latest
@@ -18,11 +18,28 @@ jobs:
         id: version
         uses: home-assistant/actions/helpers/version@master
 
-      - name: Patch manifest and zip
+      - name: Patch manifest and include license
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
-          sed -i 's/v0.0.0/${{ steps.version.outputs.version }}/' custom_components/simple_cooler_heater_pid/manifest.json
+          test -n "$VERSION"
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          path = Path("custom_components/simple_cooler_heater_pid/manifest.json")
+          manifest = json.loads(path.read_text(encoding="utf-8"))
+          manifest["version"] = os.environ["VERSION"]
+          path.write_text(
+              json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
+              encoding="utf-8",
+          )
+          PY
+          cp LICENSE NOTICE custom_components/simple_cooler_heater_pid/
           cd custom_components/simple_cooler_heater_pid/
-          zip ../../simple_cooler_heater_pid.zip -r ./
+          zip -r ../../simple_cooler_heater_pid.zip ./
+
       - uses: svenstaro/upload-release-action@master
         with:
           repo_token: ${{ secrets.GITHUB_TOKEN }}

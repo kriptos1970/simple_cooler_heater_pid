@@ -113,4 +113,5 @@ Il progetto upstream è precedente a questo lavoro.
 
 [Apache License 2.0](LICENSE). Questo repository è un fork di un progetto
 Apache-2.0 e mantiene quella licenza; la licenza MIT usata dagli altri progetti
-di questo account non si applica qui.
+di questo account non si applica qui. Vedi [NOTICE](NOTICE) per l'attribuzione
+upstream e il riepilogo delle modifiche.

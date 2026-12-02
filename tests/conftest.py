@@ -1,3 +1,5 @@
+# Modified from bvweerd/simple_pid_controller (Apache-2.0).
+# Fork changes: cooling mode, output entity and Italian translation.
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 from homeassistant.helpers.device_registry import DeviceRegistry

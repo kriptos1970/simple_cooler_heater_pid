@@ -1,3 +1,5 @@
+# Modified from bvweerd/simple_pid_controller (Apache-2.0).
+# Fork changes: cooling mode, output entity and Italian translation.
 """Constants for the PID Controller integration."""
 
 DOMAIN = "simple_cooler_heater_pid"

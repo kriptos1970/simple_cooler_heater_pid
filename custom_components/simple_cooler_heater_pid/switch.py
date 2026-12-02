@@ -1,3 +1,5 @@
+# Modified from bvweerd/simple_pid_controller (Apache-2.0).
+# Fork changes: cooling mode, output entity and Italian translation.
 """Switch platform for PID Controller."""
 
 from homeassistant.components.switch import SwitchEntity

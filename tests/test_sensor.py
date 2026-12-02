@@ -1,3 +1,5 @@
+# Modified from bvweerd/simple_pid_controller (Apache-2.0).
+# Fork changes: cooling mode, output entity and Italian translation.
 import pytest
 from datetime import timedelta
 from homeassistant.util.dt import utcnow

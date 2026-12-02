@@ -1,0 +1,16 @@
+Simple Cooler Heater PID Controller
+
+Copyright 2026 Maurizio Antonio Sicoli
+
+This product includes software developed by bvweerd/simple_pid_controller
+(https://github.com/bvweerd/simple_pid_controller), licensed under the
+Apache License, Version 2.0.
+
+Fork-specific changes include:
+- cooling mode;
+- optional output entity for number, input_number, fan and light targets;
+- Italian UI translation;
+- documentation and repository automation.
+
+Modified Python source files carry a notice at the top. Non-Python files
+(JSON, YAML, INI and Markdown) are covered by this NOTICE.

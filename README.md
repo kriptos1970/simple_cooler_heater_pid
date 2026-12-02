@@ -110,4 +110,5 @@ project predates this work.
 
 [Apache License 2.0](LICENSE). This repository is a fork of an Apache-2.0
 project and keeps that license; the MIT license used by other projects in this
-account does not apply here.
+account does not apply here. See [NOTICE](NOTICE) for the upstream attribution
+and the summary of changes.

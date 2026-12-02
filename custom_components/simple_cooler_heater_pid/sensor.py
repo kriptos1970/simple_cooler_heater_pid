@@ -1,3 +1,5 @@
+# Modified from bvweerd/simple_pid_controller (Apache-2.0).
+# Fork changes: cooling mode, output entity and Italian translation.
 """Sensor platform for Simple PID Controller."""
 
 from __future__ import annotations
