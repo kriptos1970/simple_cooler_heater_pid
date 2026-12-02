@@ -196,14 +196,6 @@ Read the user guide here: [https://simple-pid.readthedocs.io/en/latest/user_guid
 
 ---
 
-## 📈 Example PID Graph
-
-Here's an example output showing the controller responding to a setpoint:
-
-![Example PID Output](assets/pid_example_graph.png)
-
----
-
 ## 🛠️ Support & Development
 
 - **GitHub Repository**: [https://github.com/kriptos1970/simple_cooler_heater_pid](https://github.com/kriptos1970/simple_cooler_heater_pid)
